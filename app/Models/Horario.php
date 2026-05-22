@@ -12,6 +12,7 @@ class Horario extends Model
 
         'medico_id',
         'dia',
+        'dia_semana',
         'hora_inicio',
         'hora_fin',
         'estado'

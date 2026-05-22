@@ -88,6 +88,23 @@ Route::post('/admin/citas', [App\Http\Controllers\Admin\CitaController::class, '
 Route::get('/admin/citas/{id}', [App\Http\Controllers\Admin\CitaController::class, 'show'])
 ->middleware(['auth', 'role:admin']);
 
+// =========================
+// CAMBIAR ESTADO CITA
+// =========================
+
+Route::put('/admin/citas/{id}/confirmar',
+    [App\Http\Controllers\Admin\CitaController::class, 'confirmar'])
+    ->middleware(['auth', 'role:admin']);
+
+Route::put('/admin/citas/{id}/cancelar',
+    [App\Http\Controllers\Admin\CitaController::class, 'cancelar'])
+    ->middleware(['auth', 'role:admin']);
+
+Route::put('/admin/citas/{id}/atendida',
+    [App\Http\Controllers\Admin\CitaController::class, 'atendida'])
+    ->middleware(['auth', 'role:admin']);
+
+
 
 // EDITAR HORARIO
 Route::get('/admin/horarios/{id}/edit',

@@ -276,37 +276,125 @@
 
 
         <!-- BOTONES -->
-        <div class="px-10 pb-10">
+        <!-- BOTONES -->
+         <!-- BOTONES -->
+<div class="px-10 pb-10">
 
-            <div class="flex flex-wrap gap-4 justify-end">
+    <div class="flex flex-wrap gap-4 justify-end">
 
-                <button
+        {{-- PENDIENTE --}}
+        @if($cita->estado == 'pendiente')
+
+            <!-- CONFIRMAR -->
+            <form action="/admin/citas/{{ $cita->id }}/confirmar"
+                  method="POST">
+
+                @csrf
+                @method('PUT')
+
+                <button type="submit"
                     class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-2xl font-bold shadow-lg transition">
 
                     Confirmar
 
                 </button>
 
-                <button
+            </form>
+
+
+
+            <!-- CANCELAR -->
+            <form action="/admin/citas/{{ $cita->id }}/cancelar"
+                  method="POST">
+
+                @csrf
+                @method('PUT')
+
+                <button type="submit"
                     class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-2xl font-bold shadow-lg transition">
 
                     Cancelar
 
                 </button>
 
-                <button
+            </form>
+
+        @endif
+
+
+
+        {{-- CONFIRMADA --}}
+        @if($cita->estado == 'confirmada')
+
+            <!-- ATENDIDA -->
+            <form action="/admin/citas/{{ $cita->id }}/atendida"
+                  method="POST">
+
+                @csrf
+                @method('PUT')
+
+                <button type="submit"
                     class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-2xl font-bold shadow-lg transition">
 
                     Atendida
 
                 </button>
 
+            </form>
+
+
+
+            <!-- CANCELAR -->
+            <form action="/admin/citas/{{ $cita->id }}/cancelar"
+                  method="POST">
+
+                @csrf
+                @method('PUT')
+
+                <button type="submit"
+                    class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-2xl font-bold shadow-lg transition">
+
+                    Cancelar
+
+                </button>
+
+            </form>
+
+        @endif
+
+
+
+        {{-- CANCELADA --}}
+        @if($cita->estado == 'cancelada')
+
+            <div class="bg-red-100 text-red-700 px-6 py-3 rounded-2xl font-bold">
+
+                Esta cita fue cancelada
+
             </div>
 
-        </div>
+        @endif
+
+
+
+        {{-- ATENDIDA --}}
+        @if($cita->estado == 'atendida')
+
+            <div class="bg-blue-100 text-blue-700 px-6 py-3 rounded-2xl font-bold">
+
+                Cita finalizada correctamente
+
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
 
     </div>
 
 </div>
 
 @endsection
+

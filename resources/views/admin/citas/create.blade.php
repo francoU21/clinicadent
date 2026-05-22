@@ -1,6 +1,31 @@
 @extends('layouts.admin')
 
+
+
 @section('contenido')
+
+@if(session('error'))
+
+    <div class="bg-red-100 border border-red-300 text-red-700 px-6 py-4 rounded-2xl mb-6 shadow">
+
+        {{ session('error') }}
+
+    </div>
+
+@endif
+
+
+
+@if(session('success'))
+
+    <div class="bg-green-100 border border-green-300 text-green-700 px-6 py-4 rounded-2xl mb-6 shadow">
+
+        {{ session('success') }}
+
+    </div>
+
+@endif
+
 
 <div class="max-w-5xl mx-auto">
 
